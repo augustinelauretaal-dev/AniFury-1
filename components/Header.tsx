@@ -171,14 +171,21 @@ export default function Header() {
             <div className="zoro-group">
               <div className="zrg-list">
                 <div className="item">
-                  <a href={config.discord} target="_blank" rel="noreferrer" className="zr-social-button dc-btn">
-                    <i className="fab fa-discord" />
-                  </a>
-                </div>
-                <div className="item">
-                  <a href={config.github} target="_blank" rel="noreferrer" className="zr-social-button gh-btn">
-                    <i className="fab fa-github" />
-                  </a>
+                  <button
+                    className="zr-social-button"
+                    title="Share this site"
+                    onClick={() => {
+                      if (navigator.share) {
+                        navigator.share({ title: config.title, url: window.location.href })
+                      } else {
+                        navigator.clipboard.writeText(window.location.href)
+                        alert('Link copied to clipboard!')
+                      }
+                    }}
+                    style={{ cursor: 'pointer', border: 0, background: 'rgba(255,255,255,0.1)', color: '#a90100' }}
+                  >
+                    <i className="fas fa-share-alt" />
+                  </button>
                 </div>
               </div>
             </div>
