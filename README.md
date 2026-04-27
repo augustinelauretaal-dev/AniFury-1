@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zoro Clone — Next.js
 
-## Getting Started
+A full Next.js 14 (App Router) clone of the PHP zoro.to anime streaming site.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 14** (App Router, Server Components)
+- **TypeScript**
+- **Tailwind CSS** (layout utilities)
+- **Original CSS** from the PHP project (`public/files/css/style.css`, `min.css`)
+
+## Setup
+
+### 1. Copy static assets from the original PHP project
+
+Copy the `files/` folder from `D:\Client\zoro` into `public/`:
+
+```
+D:\Client\zoro\files  →  D:\Client\zoro clone\public\files
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Also copy favicons:
+```
+favicon.png, favicon-32x32.png, favicon-16x16.png  →  public/
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Configure environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `.env.local`:
 
-## Learn More
+```env
+NEXT_PUBLIC_API=https://your-aniwatch-api-endpoint.com
+NEXT_PUBLIC_SITE_TITLE=Zoro
+NEXT_PUBLIC_DISCORD=https://dsc.gg/sailorsammyy
+NEXT_PUBLIC_GITHUB=https://github.com/sailorsammyy
+NEXT_PUBLIC_TWITTER=https://x.com/sailorsammyy
+NEXT_PUBLIC_DISQUS=https://your-disqus-shortname.disqus.com/embed.js
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Install & run
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Visit `http://localhost:3000`
 
-## Deploy on Vercel
+## Route Map
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| PHP file | Next.js route |
+|---|---|
+| `home.php` | `/` |
+| `animeDetails.php` | `/anime/[id]` |
+| `streaming.php` | `/watch/[...slug]` |
+| `search.php` | `/search?keyword=` |
+| `popular.php` | `/popular` |
+| `new-season.php` | `/new-season` |
+| `type/movies.php` | `/type/movies` |
+| `type/tv-series.php` | `/type/tv-series` |
+| `latest/subbed.php` | `/latest/subbed` |
+| `latest/dubbed.php` | `/latest/dubbed` |
+| `latest/chinese.php` | `/latest/chinese` |
+| `status/completed.php` | `/status/completed` |
+| `status/ongoing.php` | `/status/ongoing` |
+| `genre/id.php` | `/genre/[name]` |
+| `api/schedule.php` | `/api/schedule?date=` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- No MySQL/PHP required — all data comes from the AniWatch API
+- User auth (login/register/watchlist) is not implemented — add NextAuth.js if needed
+- The original `style.css`, `min.css`, and JS files are served as static assets from `public/files/`

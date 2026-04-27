@@ -1,26 +1,159 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
+/* ── Color scheme: bg #141414, accent #a90100 ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #141414;
+  --bg2: #1e1e1e;
+  --bg3: #2a2a2a;
+  --accent: #a90100;
+  --accent-hover: #cc0100;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Base */
+body { background: var(--bg) !important; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Navbar */
+#header,
+#header.header-home,
+#header.header-home.fixed { background: var(--bg2) !important; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* Sidebar menu */
+#sidebar_menu { background: var(--bg2) !important; }
+
+/* Wrapper / main areas */
+#wrapper { background: var(--bg); }
+#main-wrapper { background: var(--bg); }
+#ani_detail .ani_detail-stage { background: var(--bg2) !important; }
+
+/* Cards */
+.flw-item { background: var(--bg2) !important; }
+.film_list .film_list-wrap .flw-item:after { background: linear-gradient(0deg, var(--bg2) 0, rgba(30,30,30,0) 76%) !important; }
+
+/* Featured blocks */
+.anif-block { background: var(--bg3) !important; }
+.anif-block-ul li:nth-of-type(2n+1) { background: #222 !important; }
+
+/* Sidebar boxes */
+.cbox, .cbox.cbox-list, .cbox.cbox-genres { background: var(--bg2) !important; }
+.cbox.cbox-list .anif-block-ul li { border-bottom-color: rgba(255,255,255,0.05) !important; }
+
+/* Schedule */
+.table_schedule { background: var(--bg2) !important; }
+.table_schedule .table_schedule-list li:nth-of-type(2n+1) { background: #1a1a1a !important; }
+.table_schedule .table_schedule-date .tsd-item { background: #222 !important; }
+.table_schedule .table_schedule-date .tsd-item.active { background: var(--accent) !important; color: #fff !important; }
+.table_schedule .table_schedule-date .tsd-item.active .date { color: #fff !important; }
+.table_schedule .btn-showmore { background: var(--bg2) !important; }
+
+/* Player */
+.player-controls { background: #0a0a0a !important; }
+.player-servers { background: #0a0a0a !important; }
+#servers-content { background: var(--bg2) !important; }
+.player-servers .ps_-status { background: var(--accent) !important; }
+
+/* Accent color (replaces #cae962) */
+a:hover,
+.cat-heading,
+.anif-block .anif-block-header,
+.block_area .block_area-header .cat-heading,
+.cbox.cbox-list .anif-block-chart li.item-top .film-number span,
+.ss-list .ssl-item.active .ssli-order,
+.ss-list .ssl-item.active:before,
+.trending-navi > div:hover,
+.swiper-button:hover { color: var(--accent) !important; }
+
+/* Accent backgrounds (replaces #cae962 bg) */
+.btn-focus, .btn-primary, .btn-tab.active,
+.btn-focus:hover, .btn-primary:hover,
+.pre-pagination .pagination .page-item.active .page-link,
+.swiper-pagination-bullet-active,
+.ss-list .ssl-item.active,
+.ss-list .ssl-item.active:before { background: var(--accent) !important; border-color: var(--accent) !important; }
+
+.btn-primary { color: #fff !important; }
+.btn-focus, .btn-tab.active { color: #fff !important; }
+
+/* Accent borders */
+.pre-tabs .nav-item .nav-link.active { color: var(--accent) !important; border-color: var(--accent) !important; }
+.anw-tabs .nav-item .nav-link.active { background: #2a2a2a !important; color: var(--accent) !important; }
+.anw-tabs { background: #1a1a1a !important; }
+
+/* Search */
+.search-content .search-result-pop .nav-bottom { background: var(--accent) !important; color: #fff !important; }
+
+/* Footer */
+#footer { background-color: var(--bg2) !important; background-image: url('/images/footer.jpg') !important; }
+.share-icon, .dub-icon { background-image: url('/images/share-icon.gif') !important; }
+
+/* Spotlight */
+#slider .swiper-pagination { display: block !important; }
+#slider .swiper-button { cursor: pointer; background: var(--bg3) !important; }
+#slider .swiper-button:hover { background: var(--accent) !important; color: #fff !important; }
+#slider .deslide-cover-img img { filter: none !important; }
+.swiper-pagination-bullet-active { background: var(--accent) !important; }
+
+/* Trending */
+#trending-home > div { scrollbar-width: none; }
+#trending-home > div::-webkit-scrollbar { display: none; }
+#trending-home .item { width: 100%; height: auto; padding-bottom: 115%; position: relative; display: block; overflow: hidden; }
+#trending-home .item .film-poster { position: absolute; left: 40px; right: 0; top: 0; bottom: 0; width: auto; padding-bottom: 0; height: auto; }
+#trending-home .item .film-poster img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+#anime-trending { background: linear-gradient(0deg, var(--bg) 0, rgba(20,20,20,0) 99%) !important; }
+.trending-navi > div { background: var(--bg3) !important; }
+
+/* Episode list active */
+.ss-list .ssl-item.active { background: var(--bg3) !important; }
+.ss-list .ssl-item.active:before { background: var(--accent) !important; }
+.ss-list .ssl-item.active .ssli-order { color: var(--accent) !important; }
+.ss-list .ssl-item.active .ssli-btn .btn.btn-circle { background: var(--accent) !important; color: #fff !important; }
+
+/* Server buttons */
+.ps__-list .item .btn.active { background: var(--accent) !important; color: #fff !important; }
+.btn-server.active { background: var(--accent) !important; color: #fff !important; }
+
+/* Genre tags */
+.cbox.cbox-genres ul li a:hover { background: var(--bg3) !important; }
+
+/* ── Replace ALL #cae962 (yellow-green) with #a90100 (red) ── */
+* { --cae962-replace: #a90100; }
+
+a:hover { color: #a90100 !important; }
+.highlight-text,
+.cat-heading,
+.anif-block .anif-block-header,
+.block_area .block_area-header .cat-heading,
+.heading-name,
+.desi-sub-text,
+.trending-list .item .number span,
+.cbox.cbox-list .anif-block-chart li.item-top .film-number span,
+.ss-list .ssl-item.active .ssli-order,
+.hs-toggles .hst-item .hst-icon i,
+.player-servers .ps_-block .ps__-title i,
+.schedule-full .bah-time,
+.link-highlight,
+.dropdown-item-user .user-detail .name,
+.live__-wrap .item .live-info .owner .uc-info strong { color: #a90100 !important; }
+
+.btn-focus, .btn-primary, .btn-tab.active,
+.btn-focus:hover, .btn-primary:hover, .btn-tab.active:hover,
+.pre-pagination .pagination .page-item.active .page-link,
+.swiper-pagination-bullet-active,
+.ss-list .ssl-item.active:before,
+.ss-list .ssl-item.active .ssli-btn .btn.btn-circle,
+.ps__-list .item .btn.active,
+.btn-server.active,
+.table_schedule .table_schedule-date .tsd-item.active,
+.anif-block-ul li.item-top .film-number span,
+.trending-navi > div:hover,
+.swiper-button:hover,
+.search-content .search-result-pop .nav-bottom,
+.pre-tabs .nav-item .nav-link.active,
+.ul.az-list li.active a,
+ul.az-list li a:hover { background: #a90100 !important; border-color: #a90100 !important; color: #fff !important; }
+
+.pre-tabs .nav-item .nav-link.active { background: transparent !important; color: #a90100 !important; border-color: #a90100 !important; }
+.anw-tabs .nav-item .nav-link.active { background: #2a2a2a !important; color: #a90100 !important; }
+
+::-webkit-scrollbar-thumb { background: #a90100 !important; }
+::-webkit-scrollbar-thumb:hover { background: #cc0100 !important; }
